@@ -1,0 +1,19 @@
+﻿# Secretos y entorno local
+.env
+*.local
+
+# Compilados de Java / Maven
+target/
+*.class
+*.jar
+*.war
+
+# Archivos subidos localmente (cedulas de prueba)
+uploads/
+storage/
+
+# IDEs y sistema operativo
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
