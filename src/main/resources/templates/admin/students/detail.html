@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ficha de estudiante | Sistema Académico</title>
+    <meta name="theme-color" content="#123c59">
+    <link rel="icon" type="image/png" th:href="@{/images/school-logo.png}">
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<header class="topbar">
+    <div th:replace="~{fragments/branding :: brand('Ficha del estudiante')}">
+        <div class="brand"><strong>Sistema de Gestión Académica</strong></div>
+    </div>
+    <a class="topbar-link" th:href="@{/admin/students}">Volver a estudiantes</a>
+</header>
+<main class="content">
+    <div class="page-heading">
+        <div>
+            <h1 th:text="${student.lastName + ', ' + student.firstName}">Apellido, Nombre</h1>
+            <p th:text="${student.isArchived() ? 'Expediente archivado' : 'Expediente activo'}">Expediente activo</p>
+        </div>
+        <div class="actions">
+            <a class="button-link" th:if="${!student.isArchived()}" th:href="@{/admin/students/{id}/edit(id=${student.id})}">Editar expediente</a>
+            <form th:if="${!student.isArchived()}" th:action="@{/admin/students/{id}/archive(id=${student.id})}" method="post"
+                  onsubmit="return confirm('¿Archivar este expediente? Se conservará su historial.');">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button class="danger-button" type="submit">Archivar</button>
+            </form>
+            <form th:if="${student.isArchived()}" th:action="@{/admin/students/{id}/restore(id=${student.id})}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button type="submit">Restaurar expediente</button>
+            </form>
+        </div>
+    </div>
+
+    <section class="detail-card">
+        <h2>Información personal</h2>
+        <dl class="detail-grid">
+            <div><dt>Identificación</dt><dd th:text="${student.identification.type + ' · ' + student.identification.country + ' · ' + student.identification.value}">Cédula · EC · 0000000000</dd></div>
+            <div><dt>Fecha de nacimiento</dt><dd th:text="${student.birthDate != null ? student.birthDate : 'No registrada'}">No registrada</dd></div>
+            <div><dt>Correo electrónico</dt><dd th:text="${student.email != null ? student.email : 'No registrado'}">No registrado</dd></div>
+            <div><dt>Teléfono</dt><dd th:text="${student.phone != null ? student.phone : 'No registrado'}">No registrado</dd></div>
+            <div class="span-two"><dt>Dirección</dt><dd th:text="${student.address != null ? student.address : 'No registrada'}">No registrada</dd></div>
+        </dl>
+    </section>
+    <aside class="notice">
+        <strong>Historial académico</strong>
+        <p>Las matrículas por año lectivo se incorporarán en el siguiente incremento. Este expediente se conserva al archivarlo.</p>
+    </aside>
+</main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div class="brand" th:fragment="brand(subtitle)">
+    <img th:src="@{/images/school-logo.png}"
+         alt="Escudo de la Unidad Educativa Dr. Manuel Benjamín Carrión Mora"
+         width="64" height="64">
+    <div class="brand-copy">
+        <strong>Sistema de Gestión Académica</strong>
+        <span th:text="${subtitle}">U.E. Dr. Manuel Benjamín Carrión Mora</span>
+    </div>
+</div>
+</body>
+</html>

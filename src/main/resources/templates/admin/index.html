@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administración | Sistema Académico</title>
+    <meta name="theme-color" content="#123c59">
+    <link rel="icon" type="image/png" th:href="@{/images/school-logo.png}">
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<header class="topbar">
+    <div th:replace="~{fragments/branding :: brand('Panel administrativo')}">
+        <div class="brand"><strong>Sistema de Gestión Académica</strong></div>
+    </div>
+    <div class="account">
+        <span th:text="${username}">administrador</span>
+        <form th:action="@{/logout}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <button class="button-secondary" type="submit">Cerrar sesión</button>
+        </form>
+    </div>
+</header>
+<main class="content">
+    <h1>Panel de administración</h1>
+    <p>Sesión iniciada como administrador.</p>
+    <section class="cards">
+        <article class="card">
+            <h2>Estudiantes</h2>
+            <p>Registra, consulta, actualiza y archiva expedientes sin perder la trazabilidad.</p>
+            <a class="button-link" th:href="@{/admin/students}">Abrir estudiantes</a>
+        </article>
+        <article class="card">
+            <h2>Matrículas</h2>
+            <p>Las matrículas se organizarán por año lectivo, curso y paralelo.</p>
+            <span class="status">Pendiente de reglas académicas</span>
+        </article>
+    </section>
+</main>
+</body>
+</html>

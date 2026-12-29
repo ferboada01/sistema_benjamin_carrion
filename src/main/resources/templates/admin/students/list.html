@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Estudiantes | Sistema Académico</title>
+    <meta name="theme-color" content="#123c59">
+    <link rel="icon" type="image/png" th:href="@{/images/school-logo.png}">
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<header class="topbar">
+    <div th:replace="~{fragments/branding :: brand('Administración de estudiantes')}">
+        <div class="brand"><strong>Sistema de Gestión Académica</strong></div>
+    </div>
+    <a class="topbar-link" th:href="@{/admin}">Panel</a>
+</header>
+<main class="content">
+    <div class="page-heading">
+        <div>
+            <h1 th:text="${archived ? 'Expedientes archivados' : 'Estudiantes'}">Estudiantes</h1>
+            <p>Buscar por nombres, apellidos o identificación.</p>
+        </div>
+        <a class="button-link" th:if="${!archived}" th:href="@{/admin/students/new}">Registrar estudiante</a>
+    </div>
+
+    <div class="message success" th:if="${success}" th:text="${success}"></div>
+    <section class="toolbar">
+        <form class="search-form" th:action="@{/admin/students}" method="get">
+            <input type="hidden" name="archived" th:value="${archived}">
+            <label class="visually-hidden" for="q">Buscar estudiante</label>
+            <input id="q" name="q" th:value="${q}" placeholder="Nombre o identificación">
+            <button type="submit">Buscar</button>
+        </form>
+        <a th:if="${!archived}" th:href="@{/admin/students(archived=true)}">Ver archivados</a>
+        <a th:if="${archived}" th:href="@{/admin/students}">Ver activos</a>
+    </section>
+
+    <div class="table-wrap" th:if="${!students.isEmpty()}">
+        <table>
+            <thead><tr><th>Estudiante</th><th>Identificación</th><th>Contacto</th><th>Acciones</th></tr></thead>
+            <tbody>
+            <tr th:each="student : ${students}">
+                <td><strong th:text="${student.lastName + ', ' + student.firstName}">Apellido, Nombre</strong>
+                    <small th:if="${student.birthDate != null}" th:text="${student.birthDate}">2000-01-01</small></td>
+                <td th:text="${student.identification.type + ' · ' + student.identification.country + ' · ' + student.identification.value}">CÉDULA · EC · 0000000000</td>
+                <td><span th:text="${student.email != null ? student.email : '—'}">—</span>
+                    <small th:text="${student.phone != null ? student.phone : ''}"></small></td>
+                <td class="actions">
+                    <a th:href="@{/admin/students/{id}(id=${student.id})}">Ficha</a>
+                    <a th:if="${!archived}" th:href="@{/admin/students/{id}/edit(id=${student.id})}">Editar</a>
+                    <form th:if="${!archived}" th:action="@{/admin/students/{id}/archive(id=${student.id})}" method="post"
+                          onsubmit="return confirm('¿Archivar este expediente? Se conservará su historial.');">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                        <button class="link-button" type="submit">Archivar</button>
+                    </form>
+                    <form th:if="${archived}" th:action="@{/admin/students/{id}/restore(id=${student.id})}" method="post">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                        <button class="link-button" type="submit">Restaurar</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="empty-state" th:if="${students.isEmpty()}">No hay expedientes que coincidan con esta búsqueda.</div>
+    <nav class="pagination" aria-label="Páginas de resultados">
+        <a th:if="${studentPage.page > 0}"
+           th:href="@{/admin/students(q=${q}, archived=${archived}, page=${studentPage.page - 1})}">Anterior</a>
+        <span th:text="${'Página ' + (studentPage.page + 1)}">Página 1</span>
+        <a th:if="${studentPage.hasNext}"
+           th:href="@{/admin/students(q=${q}, archived=${archived}, page=${studentPage.page + 1})}">Siguiente</a>
+    </nav>
+</main>
+</body>
+</html>
