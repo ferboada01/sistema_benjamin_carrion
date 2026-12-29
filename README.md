@@ -34,8 +34,8 @@ Requisitos: JDK 21, Maven y Docker Compose. Docker Compose define PostgreSQL 16 
 
 En el primer arranque, Flyway crea el rol administrador y el sistema registra una cuenta con esas credenciales; después solicita cambiar la contraseña. Si ya existe una cuenta administradora, las variables de bootstrap no vuelven a modificarla. Elimina `BOOTSTRAP_ADMIN_PASSWORD` de `.env` después de crear la cuenta. `.env` permanece fuera de Git.
 
-## Publicación gratuita en Oracle Cloud
+## Publicación gratuita para demostración
 
-El despliegue de referencia usa Oracle Cloud Always Free con Docker Compose: Caddy entrega HTTPS, Spring Boot ejecuta la aplicación y PostgreSQL guarda los datos en un volumen persistente de la VM. Sigue [la guía de despliegue](docs/06_despliegue_oracle_cloud.md). El plan gratuito no ofrece garantía de disponibilidad; Oracle puede recuperar instancias que cumplan sus criterios de inactividad. Mantén respaldos fuera de la VM antes de cargar información importante.
+La opción de demostración conserva la aplicación Spring Boot y usa Render Free para ejecutarla y Neon Free para PostgreSQL. Sigue [la guía de despliegue](docs/06_despliegue_render_neon.md). Render duerme el servicio cuando queda inactivo y Neon aplica cuotas mensuales; esta configuración no ofrece disponibilidad garantizada ni es adecuada para expedientes reales.
 
-La primera versión publicada debe usar datos ficticios. Antes de manejar expedientes reales, el colegio debe asignar responsables para actualizar el servidor, revisar accesos y validar respaldos y recuperación.
+Render vuelve a desplegar la rama `demo/presentacion` al recibir nuevos commits. La base de datos queda fuera del contenedor, por lo que los despliegues de la aplicación no reemplazan los datos de Neon. Usa datos ficticios hasta que exista una opción institucional con respaldo y recuperación aprobados.

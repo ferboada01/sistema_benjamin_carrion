@@ -11,7 +11,6 @@ target/
 # Archivos subidos localmente (cedulas de prueba)
 uploads/
 storage/
-deploy/oracle/backups/
 
 # IDEs y sistema operativo
 .idea/

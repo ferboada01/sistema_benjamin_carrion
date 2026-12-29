@@ -94,7 +94,7 @@ La autenticación real y permisos deben quedar listos antes de manejar datos rea
 
 ## 10. Criterios de hosting
 
-- El entorno debe ejecutar el backend Java 21, permitir una conexión a PostgreSQL 16 con persistencia durable, terminar HTTPS y mantener secretos fuera del repositorio y de los logs. El proveedor concreto sigue pendiente; el Compose de OCI es solo una opción de demostración.
+- El entorno debe ejecutar el backend Java 21, permitir una conexión a PostgreSQL 16 con persistencia durable, terminar HTTPS y mantener secretos fuera del repositorio y de los logs. Render + Neon es la opción de demostración; el proveedor y el modelo operativo de producción siguen pendientes.
 - La aplicación no guardará estado de negocio ni archivos subidos en el sistema de archivos efímero del contenedor. PostgreSQL conserva los datos; cuando se implemente la carga de documentos, se usará almacenamiento privado con respaldo y autorización propios.
 - El despliegue debe tener comprobación de salud, logs sin datos sensibles, procedimiento reproducible de actualización y un respaldo restaurable de la base. La aplicación y la base deben poder actualizarse sin perder datos.
 - Los planes gratuitos pueden alojar una demo con datos ficticios. No se usarán para expedientes reales mientras no se hayan aprobado disponibilidad, respaldo, recuperación, protección en reposo y responsables institucionales.
