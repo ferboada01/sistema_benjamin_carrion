@@ -1,6 +1,8 @@
 .git
 .env
 .env.*
+deploy/oracle/.env
+deploy/oracle/backups/
 target
 docs
 *.md

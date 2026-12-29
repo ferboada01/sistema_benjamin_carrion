@@ -34,8 +34,8 @@ Requisitos: JDK 21, Maven y Docker Compose. Docker Compose define PostgreSQL 16 
 
 En el primer arranque, Flyway crea el rol administrador y el sistema registra una cuenta con esas credenciales; después solicita cambiar la contraseña. Si ya existe una cuenta administradora, las variables de bootstrap no vuelven a modificarla. Elimina `BOOTSTRAP_ADMIN_PASSWORD` de `.env` después de crear la cuenta. `.env` permanece fuera de Git.
 
-## Publicación para demostración
+## Publicación gratuita en Oracle Cloud
 
-El repositorio incluye `Dockerfile` y `render.yaml` para publicar el backend MVC en Render Free y conectarlo a PostgreSQL administrado. Para evitar la expiración a 30 días de la base gratuita de Render, usa Neon Free como base externa. Define `SPRING_DATASOURCE_URL` en formato JDBC (`jdbc:postgresql://...?...sslmode=require`), el usuario y la contraseña de Neon y `BOOTSTRAP_ADMIN_PASSWORD` como secretos; Render preguntará los valores marcados `sync: false` al crear el Blueprint. `SESSION_COOKIE_SECURE=true` protege la cookie de sesión detrás de HTTPS.
+El despliegue de referencia usa Oracle Cloud Always Free con Docker Compose: Caddy entrega HTTPS, Spring Boot ejecuta la aplicación y PostgreSQL guarda los datos en un volumen persistente de la VM. Sigue [la guía de despliegue](docs/06_despliegue_oracle_cloud.md). El plan gratuito no ofrece garantía de disponibilidad; Oracle puede recuperar instancias que cumplan sus criterios de inactividad. Mantén respaldos fuera de la VM antes de cargar información importante.
 
-Render Free duerme la aplicación tras 15 minutos sin solicitudes; la primera carga posterior puede tardar cerca de un minuto. Neon Free duerme el cómputo de la base tras 5 minutos sin actividad y limita cada proyecto a 1 GB, 100 horas de cómputo y 5 GB de transferencia mensual. Estos planes sirven para una demo con datos ficticios, no para expedientes reales ni operación escolar continua. Abre la URL unos minutos antes de la presentación y verifica que los datos sigan siendo ficticios.
+La primera versión publicada debe usar datos ficticios. Antes de manejar expedientes reales, el colegio debe asignar responsables para actualizar el servidor, revisar accesos y validar respaldos y recuperación.
