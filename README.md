@@ -19,7 +19,7 @@ El repositorio contiene la visión, requisitos iniciales, arquitectura, modelo l
 - Construir casos de uso verticales completos, con validación, persistencia, autorización y pruebas pertinentes.
 - Mantener módulos cohesionados y dependencias dirigidas hacia el dominio.
 - Versionar todo cambio de esquema con Flyway y respaldar integridad con restricciones de PostgreSQL.
-- No incorporar datos reales en producción hasta configurar HTTPS, respaldos, recuperación y permisos institucionales; el entorno local debe usar datos ficticios.
+- No incorporar datos reales hasta que el colegio autorice el tratamiento y exista una rutina de respaldo cifrado con restauración comprobada; el entorno local debe usar datos ficticios.
 - Validar las preguntas funcionales pendientes con la institución y actualizar requisitos/modelo antes de codificar reglas que dependan de ellas.
 
 ## Entorno local
@@ -34,8 +34,8 @@ Requisitos: JDK 21, Maven y Docker Compose. Docker Compose define PostgreSQL 16 
 
 En el primer arranque, Flyway crea el rol administrador y el sistema registra una cuenta con esas credenciales; después solicita cambiar la contraseña. Si ya existe una cuenta administradora, las variables de bootstrap no vuelven a modificarla. Elimina `BOOTSTRAP_ADMIN_PASSWORD` de `.env` después de crear la cuenta. `.env` permanece fuera de Git.
 
-## Publicación gratuita para demostración
+## Alojamiento gratuito para uso diario
 
-La opción de demostración conserva la aplicación Spring Boot y usa Render Free para ejecutarla y Neon Free para PostgreSQL. Sigue [la guía de despliegue](docs/06_despliegue_render_neon.md). Render duerme el servicio cuando queda inactivo y Neon aplica cuotas mensuales; esta configuración no ofrece disponibilidad garantizada ni es adecuada para expedientes reales.
+La opción de costo cero conserva la aplicación Spring Boot, usa Render Free para ejecutarla y Supabase Free para PostgreSQL. Sigue [la guía de despliegue](docs/06_despliegue_render_supabase.md). Puede servir para el trabajo escolar diario, pero Render duerme el servicio tras la inactividad y Supabase Free no incluye respaldos automáticos ni una promesa de disponibilidad. El primer acceso después de una pausa puede demorar.
 
-Render vuelve a desplegar la rama `demo/presentacion` al recibir nuevos commits. La base de datos queda fuera del contenedor, por lo que los despliegues de la aplicación no reemplazan los datos de Neon. Usa datos ficticios hasta que exista una opción institucional con respaldo y recuperación aprobados.
+Render vuelve a desplegar la rama `demo/presentacion` al recibir nuevos commits. La base queda fuera del contenedor, así que desplegar la aplicación no reemplaza los datos. Antes de registrar estudiantes reales, el colegio debe designar responsable de datos y respaldos, guardar copias cifradas fuera de Supabase y comprobar que puede restaurarlas.

@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: sistema-benjamin-carrion-demo
+    name: sistema-benjamin-carrion
     runtime: docker
     plan: free
     region: oregon
