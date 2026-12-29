@@ -92,7 +92,15 @@ La base ya cubre proyecto Spring Boot, configuración, health endpoint, PostgreS
 
 La autenticación real y permisos deben quedar listos antes de manejar datos reales; un usuario/contraseña de demostración local no constituye seguridad de producción.
 
-## 10. Decisiones pendientes
+## 10. Criterios de hosting
+
+- El entorno debe ejecutar el backend Java 21, permitir una conexión a PostgreSQL 16 con persistencia durable, terminar HTTPS y mantener secretos fuera del repositorio y de los logs. El proveedor concreto sigue pendiente; el Compose de OCI es solo una opción de demostración.
+- La aplicación no guardará estado de negocio ni archivos subidos en el sistema de archivos efímero del contenedor. PostgreSQL conserva los datos; cuando se implemente la carga de documentos, se usará almacenamiento privado con respaldo y autorización propios.
+- El despliegue debe tener comprobación de salud, logs sin datos sensibles, procedimiento reproducible de actualización y un respaldo restaurable de la base. La aplicación y la base deben poder actualizarse sin perder datos.
+- Los planes gratuitos pueden alojar una demo con datos ficticios. No se usarán para expedientes reales mientras no se hayan aprobado disponibilidad, respaldo, recuperación, protección en reposo y responsables institucionales.
+- No se migrará este monolito a una arquitectura de frontend estático para adaptarlo a Netlify. Esa opción reemplazaría Spring MVC, las sesiones de Spring Security y parte del backend; solo se considerará con un requisito aceptado y un diseño revisado, no como cambio incidental de hosting.
+
+## 11. Decisiones pendientes
 
 - Recuperación de contraseña, límites ante intentos fallidos y matriz de permisos para perfiles distintos del administrador.
 - Proveedor y estrategia de almacenamiento privado, respaldo y recuperación.
